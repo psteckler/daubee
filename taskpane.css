@@ -312,6 +312,11 @@ h3[hidden] {
   background: #8c1d17;
 }
 
+#delete-all-in-selection:disabled,
+#delete-all-in-selection:disabled:hover {
+  background: #cccccc;
+}
+
 .annotation-empty {
   font-size: 12px;
   color: #616161;

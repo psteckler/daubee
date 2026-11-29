@@ -80,6 +80,14 @@ button {
   background: #1a5c38;
 }
 
+.confirm-ok.danger {
+  background: #d93025;
+}
+
+.confirm-ok.danger:hover {
+  background: #b3261e;
+}
+
 .confirm-cancel {
   background: #e0e0e0;
   color: #242424;
