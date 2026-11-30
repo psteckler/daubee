@@ -1,15 +1,21 @@
 # Daubee User Guide
 
-Daubee checks that the *units of measure* in your Excel formulas are
-used consistently — the way spell-check catches typos, Daubee catches errors
+Daubee checks that the *units of measure* in your Excel and Google Sheets
+formulas are used consistently — the way spell-check catches typos, Daubee catches errors
 like adding euros to dollars, or adding meters to seconds. You tell
 it the unit a cell represents (`kg`, `USD`, `meters/second`, ...), and
 Daubee tracks that unit through every formula that touches it, flagging the
 formulas where there's unit inconsistency.
 
+Daubee works much the same way in both programs. This guide describes it as it
+appears in Excel; notes marked **In Google Sheets** say where Sheets differs,
+and [Daubee in Google Sheets](#daubee-in-google-sheets) covers getting started
+there and everything particular to it.
+
 ## Contents
 
 - [Opening the pane](#opening-the-pane)
+- [Daubee in Google Sheets](#daubee-in-google-sheets)
 - [Annotating a cell with a unit](#annotating-a-cell-with-a-unit)
 - [Writing a unit formula](#writing-a-unit-formula)
 - [Browsing available units](#browsing-available-units)
@@ -36,7 +42,108 @@ Daubee adds its own **Daubee** tab to the Excel ribbon. Click **Show
 pane** to open the task pane; it stays open alongside your worksheet like
 any other Excel add-in pane. The pane itself is split into two parts: a
 scrollable upper section with your annotation controls, and a fixed
-status line at the bottom that shows the result of your last action.
+status area at the bottom that shows the result of your last action. When it
+holds a message, the **×** at its right clears it.
+
+## Daubee in Google Sheets
+
+### Installing and opening
+
+Install Daubee from the Google Workspace Marketplace *(link to come)*. Then, in
+a spreadsheet, choose **Extensions > Daubee > Open Daubee**. A sidebar opens
+with the same controls as Excel's task pane, and "the pane" in this guide means
+that sidebar. **Settings...** and **Unit dictionaries...** are in the same menu.
+
+Daubee asks for permission to view and manage the spreadsheets you use it in,
+and to show its sidebar and dialogs. It doesn't ask for access to your other
+files.
+
+### Where your annotations are kept
+
+Daubee saves a spreadsheet's annotations, settings and dictionaries in a hidden
+sheet named **Daubee data**. Leave it as it is: deleting or editing it loses
+them. When you duplicate a sheet, the copy has the borders but not the
+annotations or errors, so those borders are left over: clear them with Sheets'
+border menu, and annotate the copy again if you need to.
+
+### What to expect
+
+- **A short delay.** Each action may take a few seconds, since the sidebar works
+  with your spreadsheet through Google's servers. Google doesn't tell the
+  sidebar when you select or edit cells, so its lists and borders catch up a
+  moment later.
+- **Edits.** As in Excel, editing a cell that has an error clears the error, and
+  emptying a cell removes that cell's own annotation. Edits made while the
+  sidebar is closed are applied when you next open it (the latest 100).
+- **Pasted borders.** Copying cells copies their borders, Daubee's included, and
+  Daubee can't remove them. Paste values only (**Ctrl+Shift+V**) to leave them
+  behind, use [Copy units and Paste units](#annotating-a-cell-with-a-unit) to
+  carry annotations, and clear stray borders with Sheets' own border menu.
+- **Number formats.** When Daubee removes a format it added, **Format >
+  Number** may show no format as selected; the cell behaves normally. A format
+  showing a unit can also upset a function that reads a number as text: for
+  example, `=DECIMAL(A1, 2)` fails if `A1` displays as `101.00 "kilogram"`.
+  Remove the format from such a cell.
+
+### WITHUNIT and CONVERTUNIT
+
+In Google Sheets, [WITHUNIT](#withunit) and [CONVERTUNIT](#convertunit) are
+*named functions*, which you add to each spreadsheet that uses them. The easiest
+way is to choose **Data > Named functions > Import function** and then choose
+[Daubee's functions
+spreadsheet](https://docs.google.com/spreadsheets/d/1lkd2nCH6Q0nj9kQolKo_bWaPqxRRj0-IDf9EVT49EAo/edit),
+or paste its address. To add them by hand:
+
+| Name | Arguments | Formula |
+| --- | --- | --- |
+| `WITHUNIT` | `value`, `unit` | `=value` |
+| `CONVERTUNIT` | `value`, `from_unit`, `to_unit` | `=CONVERT(WITHUNIT(value, from_unit), from_unit, to_unit)` |
+
+### Features only in Excel
+
+- Annotations that follow table columns or spill ranges, and formulas that use
+  table references such as `Table1[Weight]`. In Sheets, annotate fixed ranges,
+  whole columns or whole rows.
+- The [Currencies data type](#the-currencies-data-type), and the prompt to
+  update an annotation after you change a cell's currency format.
+- The [audit report](#audit-report).
+
+### Formulas that differ
+
+Daubee reports a formula that Google Sheets itself can't work out:
+
+- **Functions Sheets doesn't have**, such as `AGGREGATE`, `DROP`, `TAKE`,
+  `GROUPBY`, `PIVOTBY`, `SORTBY`, `TEXTSPLIT`, `TEXTBEFORE`, `TEXTAFTER`,
+  `REGEXTEST`, `IMPORTCSV` and `STOCKHISTORY`.
+- **Different arguments.** Sheets' `FILTER` has no "if empty" argument,
+  `RANDARRAY` takes only rows and columns, and `SORT` needs `TRUE` or `FALSE`
+  after each sort column.
+- **`CONVERT` codes Sheets rejects:** use `LTON` for `uk_ton`, `ang2` for
+  `ang^2`, `m/h` for `m/hr`, and `m/s` for `m/sec`. You can still annotate
+  cells with those units.
+
+Sheets doesn't tell Daubee which cells a formula's results fill when a formula
+such as `ARRAYFORMULA`, `FILTER`, `SORT` or `UNIQUE` gives several values.
+Daubee works that out from the formula and, especially for `ARRAYFORMULA`, from
+the cells around it, so keep unrelated values clear of the cells next to such
+results.
+
+Open-ended ranges such as `A2:A` are understood. An open end stops at the last
+cell holding a number or formula, except in an `ARRAYFORMULA`.
+
+### Functions particular to Sheets
+
+Daubee analyzes these functions, which are particular to Sheets: `ADD`,
+`ARRAYFORMULA`, `ARRAY_CONSTRAIN`, `AVERAGE.WEIGHTED`, `COUNTUNIQUE`,
+`COUNTUNIQUEIFS`, `DIVIDE`, `EPOCHTODATE`, `EQ`, `FLATTEN`, `GOOGLETRANSLATE`,
+`GT`, `GTE`, `IMCOTH`, `IMLOG`, `IMTANH`, `ISBETWEEN`, `ISDATE`, `ISEMAIL`,
+`ISURL`, `JOIN`, `LT`, `LTE`, `MARGINOFERROR`, `MINUS`, `MULTIPLY`, `NE`,
+`POW`, `REGEXMATCH`, `SORTN`, `SPLIT`, `TO_DATE`, `TO_DOLLARS`, `TO_PERCENT`,
+`TO_PURE_NUMBER`, `TO_TEXT`, `UMINUS`, `UNARY_PERCENT` and `UPLUS`.
+
+`QUERY`, `SPARKLINE`, `GOOGLEFINANCE`, `AI` and the `IMPORT...` functions
+aren't analyzed: their results come from outside the formula, or can't be
+predicted from it.
 
 ## Annotating a cell with a unit
 
@@ -50,6 +157,9 @@ Whatever you select is what gets annotated — annotate a whole column and
 every cell in that column is treated as carrying that unit (this is the
 normal way to annotate a long column of data at once, rather than
 annotating cell by cell).
+
+**In Google Sheets**, there are no annotations that follow tables or spill
+ranges, and table references aren't read; skip the next three paragraphs.
 
 The selection doesn't have to be contiguous: Ctrl-click (Cmd-click on a
 Mac) several cells, ranges, rows, or columns and annotate them all at
@@ -137,6 +247,9 @@ would partly overlap ask first, as when you annotate over them. To move
 cells, copy and paste the units, then delete the old annotations. Copy units
 doesn't copy the cells' values or formats, and it remembers the units only
 until you close the pane.
+
+**In Google Sheets**, borders do come along when you paste, and Daubee can't
+remove them; see [What to expect](#what-to-expect).
 
 ## Writing a unit formula
 
@@ -323,6 +436,9 @@ single unit to suggest, so nothing is offered.
 - If the number really is in degrees, say, rather than radians, wrap it
   yourself with the right unit, or use `RADIANS`.
 
+**In Google Sheets**, first add the [named
+functions](#withunit-and-convertunit). Undo (**Ctrl+Z**) reverses a wrap.
+
 ### Wrap dimensionless results
 
 Some formulas give a plain number — `=RAND()`, say — in a cell you have
@@ -352,6 +468,10 @@ one it shows the formula before and after and offers **Add** / **Skip**
 - If the number is dimensionless only because the cells it uses have no
   annotations, annotating *those* cells is usually the better fix.
 
+**In Google Sheets**, add the `WITHUNIT` [named
+function](#withunit-and-convertunit) yourself; ticking the setting doesn't
+define it. Undo (**Ctrl+Z**) reverses a wrap.
+
 ### Import and export units
 
 **Export units** saves every unit annotation in the workbook to a YAML file
@@ -361,6 +481,9 @@ a text editor, or have a script or an AI assistant draft them for you.
 
 Tick *Enable unit import and export* in [Settings](#settings) (Automation
 section; off by default) to make both buttons available.
+
+**In Google Sheets**, the table-column and spill forms of `cells` described below
+can't be used.
 
 A units file lists annotations grouped by sheet. Each sheet is named once,
 and each of its annotations gives the cells, the unit, and optionally a
@@ -639,6 +762,9 @@ yourself, add a name `CONVERTUNIT` that refers to
 `=LAMBDA(value, unit1, unit2, CONVERT(WITHUNIT(value, unit1), unit1, unit2))`,
 after defining `WITHUNIT`.
 
+**In Google Sheets**, add both as named functions instead; see [WITHUNIT and
+CONVERTUNIT](#withunit-and-convertunit).
+
 ## Unit conversions
 
 A conversion factor is just a number with a unit ratio: `5280` annotated
@@ -826,6 +952,10 @@ and doesn't hide it: run Check Units, which flags the cell.
 Click **Edit** (in the Daubee tab's Settings group) to open Daubee's
 settings:
 
+**In Google Sheets**, choose **Extensions > Daubee > Settings...**. The settings
+for following table columns and spill ranges, and for defining `WITHUNIT` and
+`CONVERTUNIT`, aren't there.
+
 - **Apply currency format when adding a currency unit** — when checked,
   the "no format yet" currency offer above happens automatically instead
   of asking every time. Ticking *Always do this automatically* in that offer
@@ -924,6 +1054,8 @@ Click **Select dictionaries** (Daubee tab, Units group) to control which
 built-in unit groups Daubee makes available (for example, splitting
 currencies into "major" and "other" groups, or scientific units into
 several groups), and to add your own dictionaries:
+
+**In Google Sheets**, choose **Extensions > Daubee > Unit dictionaries...**.
 
 - **Add from file...** loads a YAML file of custom unit
   definitions from your computer.
@@ -1077,6 +1209,8 @@ unit — `km` and `m` don't match, and Daubee doesn't track the factor of
 
 ## Audit report
 
+*Excel only.*
+
 Click **Generate report** (Daubee tab, Audit group) to produce a PDF
 summarizing how much Daubee has actually been used in this workbook:
 how many unit annotations exist (broken down by whether they were typed
@@ -1114,7 +1248,8 @@ a sheet-by-sheet breakdown table.
   calling a named LAMBDA directly (`AddTax(A1)`), or passing one by
   reference into `REDUCE`, `SCAN`, `MAKEARRAY`, `MAP`, `BYCOL`, or
   `BYROW`, works the same as writing the LAMBDA inline.
-- **Copying a sheet copies its annotations — with two conditions.**
+- **Copying a sheet copies its annotations (Excel only) — with two
+  conditions.**
   Excel doesn't tell Daubee which sheet a new one was copied from, so
   Daubee infers it from Excel's default copy name: a new sheet called
   `Sales (2)` is treated as a copy of `Sales`, and gets its own copy of
@@ -1199,11 +1334,19 @@ The list below is not a comprehensive list of every function Daubee understands.
   fixed with `CONVERTUNIT`, see [WITHUNIT](#withunit). Units that Excel's
   `CONVERT` doesn't know are covered in [Synthesizing units for
   CONVERT](#synthesizing-units-for-convert).
-- **Text functions (`MID`, `REPT`, `CHAR`, `ROMAN`, `FIXED`, ...)** — a
-  position or count argument must be a plain number: `=MID(A1, B1, 3)` with
-  `B1` in `kg` is flagged. A text result isn't a quantity, so it can't be
-  annotated with a unit; `FIXED(A1, 2)` happily formats a number that has a
-  unit, but the text it returns has none.
+- **Text functions (`MID`, `LEN`, `UPPER`, `SEARCH`, `SUBSTITUTE`, ...)** — a
+  quantity can't be used as text: `=LEN(A1)` with `A1` in `kg` is flagged, and
+  so is a unit in a position or count argument, as in `=MID(A2, A1, 3)`. A
+  plain number is fine. Functions that build a label accept quantities:
+  `TEXT`, `FIXED`, `CONCATENATE`, `CONCAT` and `TEXTJOIN`, as in
+  `=CONCATENATE(A1, " kg")`. A text result isn't a quantity, so it can't be
+  annotated with a unit.
+- **Conditions and options** — a number standing for `TRUE` or `FALSE`, or one
+  choosing how a function behaves, can't be a quantity. This covers the
+  arguments of `AND`, `OR`, `XOR` and `NOT`, the conditions of `IF` and `IFS`,
+  and options such as `cumulative` in `NORM.DIST`, the last argument of
+  `VLOOKUP`, sort orders and match modes. Tests such as `ISNUMBER` and
+  `ISBLANK` accept any unit.
 
 ### Dates and money
 
@@ -1213,8 +1356,16 @@ The list below is not a comprehensive list of every function Daubee understands.
   `DATEDIF(..., "y")` and `YEARFRAC` give `year`. `YEAR`, `WEEKDAY` and
   `HOUR` are plain numbers, and `EDATE`'s month count must be one. Adding a
   bare number to a duration is flagged like any other: `=A3+5` with `A3` in
-  `day` needs `WITHUNIT(5, "day")`. `TODAY`, `NOW` and `DATEVALUE` give plain
-  numbers, whatever number format the cell has, just like a date you type in.
+  `day` needs `WITHUNIT(5, "day")`.
+- **Date arithmetic** — Daubee recognizes dates from functions such as `TODAY`,
+  `NOW`, `DATE` and `EDATE`, and from typed numbers with a date format. A date
+  plus or minus a plain number or a quantity in `day` is a date. Adding another
+  unit of time, such as `hour` or `year`, is an error, because the spreadsheet
+  counts in days; convert it first, as in
+  `=TODAY()+CONVERT(A1, "hr", "day")`. One date minus another is a plain number
+  of days, which you may annotate `day`. These rules apply to `+` and `-`;
+  `=SUM(B1, A1)` with a date in `B1` and days in `A1` is still flagged. A date
+  cell that has its own unit annotation is treated as that quantity.
 - **Financial functions (`PV`, `FV`, `PMT`, `IPMT`, `XNPV`, ...)** — the
   payments and balances must be in one currency, which is the result's, and
   the rate and number of periods must be plain numbers. `=FV(0.05, 10, A1, A2)`
@@ -1274,7 +1425,8 @@ The list below is not a comprehensive list of every function Daubee understands.
 - **Formulas Daubee doesn't understand** — a function it doesn't know, or
   text joined with `&`, isn't analyzed. Another formula that uses its result
   is unverifiable.
-- **`WITHUNIT` and `CONVERTUNIT`** — these are `LAMBDA`s defined by Daubee
-  in the Excel Name Manager. `WITHUNIT` gives a plain number a unit, and
+- **`WITHUNIT` and `CONVERTUNIT`** — in Excel, these are `LAMBDA`s defined by
+  Daubee in the Name Manager (in Sheets, [named
+  functions](#withunit-and-convertunit)). `WITHUNIT` gives a plain number a unit, and
   refuses a value that already has one; `CONVERTUNIT` converts a plain
   number from one unit to another. See [WITHUNIT](#withunit).
