@@ -50,7 +50,7 @@ holds a message, the **×** at its right clears it.
 ### Installing and opening
 
 Install Daubee from the Google Workspace Marketplace *(link to come)*. Then, in
-a spreadsheet, choose **Extensions > Daubee > Open Daubee**. A sidebar opens
+a spreadsheet, choose **Extensions > Daubee > Open**. A sidebar opens
 with the same controls as Excel's task pane, and "the pane" in this guide means
 that sidebar. **Settings...** and **Unit dictionaries...** are in the same menu.
 
