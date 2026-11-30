@@ -110,8 +110,7 @@ or paste its address. To add them by hand:
 - Annotations that follow table columns or spill ranges, and formulas that use
   table references such as `Table1[Weight]`. In Sheets, annotate fixed ranges,
   whole columns or whole rows.
-- The [Currencies data type](#the-currencies-data-type), and the prompt to
-  update an annotation after you change a cell's currency format.
+- The [Currencies data type](#the-currencies-data-type).
 - The [audit report](#audit-report).
 
 ### Formulas that differ
@@ -901,9 +900,16 @@ your annotation:
 - **The same applies to an annotated range.** If every cell in the range
   is reformatted to a different currency, the pane offers **Update
   annotation**. If only some cells are, it says how many (for example, "2 of
-  6 cells' formats show EUR, not USD") and offers **Reformat to match**,
-  which sets just those cells back to the annotation's currency. The check
-  covers the whole annotated range, not only the cells you selected.
+  6 cells' formats show Euro (EUR), not US_dollar (USD)") and offers
+  **Reformat to match**, which sets just those cells back to the annotation's
+  currency. The check covers the whole annotated range, not only the cells you
+  selected. It applies to annotated cells and ranges of up to 2,000 cells, not
+  to whole columns or rows.
+
+**In Google Sheets**, the row appears the next time you select the cells. A
+format that shows only a symbol shared by several currencies, such as a plain
+`$`, doesn't say which currency it means, so no update is offered for it; a
+format with a three-letter code, or one Daubee applied, does.
 
 ### Exchange rates
 
