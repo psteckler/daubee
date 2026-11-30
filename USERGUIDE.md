@@ -62,9 +62,15 @@ files.
 
 Daubee saves a spreadsheet's annotations, settings and dictionaries in a hidden
 sheet named **Daubee data**. Leave it as it is: deleting or editing it loses
-them. When you duplicate a sheet, the copy has the borders but not the
-annotations or errors, so those borders are left over: clear them with Sheets'
-border menu, and annotate the copy again if you need to.
+them.
+
+**Duplicating a sheet** gives the copy its own annotations, errors and
+assertions, as long as it still has the name Sheets gave it, such as `Copy of
+Sales`, when Daubee first sees it. Rename it only after Daubee has said it
+copied the annotations. A copy made while the sidebar is closed gets the
+annotations the original has when you next open Daubee. Daubee recognizes only
+the English form of the name; otherwise the copy has the borders but no
+annotations.
 
 ### What to expect
 
@@ -1248,8 +1254,9 @@ a sheet-by-sheet breakdown table.
   calling a named LAMBDA directly (`AddTax(A1)`), or passing one by
   reference into `REDUCE`, `SCAN`, `MAKEARRAY`, `MAP`, `BYCOL`, or
   `BYROW`, works the same as writing the LAMBDA inline.
-- **Copying a sheet copies its annotations (Excel only) — with two
-  conditions.**
+- **Copying a sheet copies its annotations — with two conditions.** (This
+  describes Excel; for Sheets, see [Where your annotations are
+  kept](#where-your-annotations-are-kept).)
   Excel doesn't tell Daubee which sheet a new one was copied from, so
   Daubee infers it from Excel's default copy name: a new sheet called
   `Sales (2)` is treated as a copy of `Sales`, and gets its own copy of
