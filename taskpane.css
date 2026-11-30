@@ -112,15 +112,48 @@ h3[hidden] {
 /* Fixed-size footer, sibling to #scroll-area rather than part of it, so
    it's always visible regardless of how far the pane above is scrolled --
    plain text now that it has its own dedicated area, no box chrome. */
-#status {
+#status-area {
   flex: 0 0 auto;
-  box-sizing: border-box;
+  position: relative;
   margin-top: 12px;
   padding-top: 10px;
   border-top: 1px solid #616161;
+}
+
+#status {
   font-size: 12px;
   line-height: 1.4;
   color: #242424;
+}
+
+/* Room at the right for the button that clears the message. */
+#status:not(:empty) {
+  padding-right: 24px;
+}
+
+/* At the right of the first line, and only when there is a message. */
+#status-clear {
+  display: none;
+  position: absolute;
+  top: 10px;
+  right: 0;
+  width: 17px;
+  height: 17px;
+  margin: 0;
+  padding: 0;
+  font-size: 14px;
+  line-height: 17px;
+  text-align: center;
+  background: #e0e0e0;
+  color: #242424;
+}
+
+#status-clear:hover {
+  background: #cccccc;
+}
+
+#status:not(:empty) ~ #status-clear {
+  display: block;
 }
 
 #status.status-has-message.status-error {
