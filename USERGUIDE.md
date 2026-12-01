@@ -52,8 +52,8 @@ holds a message, the **×** at its right clears it.
 Install Daubee from the Google Workspace Marketplace *(link to come)*. Then, in
 a spreadsheet, choose **Extensions > Daubee > Open**. A sidebar opens
 with the same controls as Excel's task pane, and "the pane" in this guide means
-that sidebar. **Settings...**, **Unit dictionaries...** and **About** (the
-version you're running) are in the same menu.
+that sidebar. **Settings...**, **Unit dictionaries...**, **Audit report...**
+and **About** (the version you're running) are in the same menu.
 
 Daubee asks for permission to view and manage the spreadsheets you use it in,
 and to show its sidebar and dialogs. It doesn't ask for access to your other
@@ -112,7 +112,6 @@ or paste its address. To add them by hand:
   table references such as `Table1[Weight]`. In Sheets, annotate fixed ranges,
   whole columns or whole rows.
 - The [Currencies data type](#the-currencies-data-type).
-- The [audit report](#audit-report).
 
 ### Formulas that differ
 
@@ -1222,8 +1221,6 @@ unit — `km` and `m` don't match, and Daubee doesn't track the factor of
 
 ## Audit report
 
-*Excel only.*
-
 Click **Generate report** (Daubee tab, Audit group) to produce a PDF
 summarizing how much Daubee has actually been used in this workbook:
 how many unit annotations exist (broken down by whether they were typed
@@ -1238,6 +1235,9 @@ consolidated.
 Choose whether to report on just the current sheet or the whole
 workbook; a whole-workbook report includes both the combined totals and
 a sheet-by-sheet breakdown table.
+
+**In Google Sheets**, choose **Extensions > Daubee > Audit report...**, then
+**Current sheet** or **Whole spreadsheet**, and the PDF downloads.
 
 ## Tips
 
