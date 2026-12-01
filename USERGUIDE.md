@@ -52,7 +52,8 @@ holds a message, the **×** at its right clears it.
 Install Daubee from the Google Workspace Marketplace *(link to come)*. Then, in
 a spreadsheet, choose **Extensions > Daubee > Open**. A sidebar opens
 with the same controls as Excel's task pane, and "the pane" in this guide means
-that sidebar. **Settings...** and **Unit dictionaries...** are in the same menu.
+that sidebar. **Settings...**, **Unit dictionaries...** and **About** (the
+version you're running) are in the same menu.
 
 Daubee asks for permission to view and manage the spreadsheets you use it in,
 and to show its sidebar and dialogs. It doesn't ask for access to your other
