@@ -22,6 +22,7 @@ there and everything particular to it.
 - [Infer Units](#infer-units)
 - [Automation](#automation)
 - [Check Units](#check-units)
+- [References to other sheets](#references-to-other-sheets)
 - [Synthesizing units for CONVERT](#synthesizing-units-for-convert)
 - [Reading the borders](#reading-the-borders)
 - [Errors for selection](#errors-for-selection)
@@ -326,7 +327,8 @@ applies to one click and then clears.
 
 ## Infer Units
 
-**Infer** looks at every formula on the current sheet and tries to fill
+**Infer** looks at every formula on the current sheet (following
+[references to other sheets](#references-to-other-sheets)) and tries to fill
 in units for cells you haven't annotated yet, based on cells around them
 that *are* annotated. For example, if `A1` is annotated `USD` and a
 formula elsewhere computes `=A1+B1`, Daubee knows `B1` must also be
@@ -434,6 +436,8 @@ single unit to suggest, so nothing is offered.
   and to the case values of `SWITCH`. The unit comes from the other side.
   Only numbers typed into the formula are wrapped; a cell with no
   annotation is better fixed by annotating it.
+- An error that [passed on](#check-units) from another cell is fixed in that
+  cell, so nothing is offered for the formulas that only use its result.
 - A formula with several problems is fixed one at a time: run Check Units
   again after wrapping to see whether another remains.
 - If you edit a formula after Check, the offer for it is skipped (the
@@ -581,7 +585,8 @@ answers to replace annotations you made yourself.
 
 ## Check Units
 
-**Check** walks every formula on the current sheet and verifies that
+**Check** walks every formula on the current sheet (following
+[references to other sheets](#references-to-other-sheets)) and verifies that
 every operation is dimensionally consistent: you can't add feet to
 kilograms, a `SUM` range has to share one unit throughout, and so on.
 
@@ -607,11 +612,52 @@ much cell-by-cell formatting, and the saved annotations and every redraw stay
 small. A smaller run leaves its annotations cell by cell.
 
 Cells that don't check out get a colored border instead of an offer —
-see the next section.
+see [Reading the borders](#reading-the-borders).
+
+**Errors pass on.** A mismatch or argument error carries to every formula
+computed from that result, whatever the operation, and each one names the cell
+the error came from. If `C1` is `=A1+B1` with `A1` in `kg` and `B1` in `m`,
+then `=C1*2` and `=ROUND(C1, 1)` show the same mismatch *(via cell C1)*. Fix the
+cell named, and run **Check** again. A function whose result the error doesn't
+affect, such as `COUNT`, shows nothing. A result that is only unverifiable
+makes what uses it unverifiable, not wrong.
 
 Run Check Units again any time after editing formulas or annotations;
 it only looks at the sheet's current state, so there's no harm in
 running it as often as you like.
+
+## References to other sheets
+
+**Check** and **Infer** follow formulas into the other sheets of the same
+spreadsheet. For example, `=A1+Data!A1` and `=SUM('Q1 data'!B2:B9)` use the
+units of the cells on those sheets. A formula there is worked out too, as is
+whatever it refers to, on that sheet or another. In Google Sheets, open-ended
+ranges such as `Data!A2:A` are understood.
+
+**Check** reports on the current sheet only. The other sheets get no borders,
+errors or offers; run **Check** on each of them to see their own. If a formula
+on another sheet has a mismatch or argument error, the error is shown on the
+formulas of the current sheet that use its result, naming the cell, such as
+`Data!C1`.
+
+**Infer** may offer a unit for a cell on another sheet that a formula on the
+current sheet uses: *"Infer 'kilogram' as the unit annotation for cell
+Data!A1?"* If you accept, that sheet gets the annotation, its border and any
+number format. Offers come only from the formulas of the current sheet; to
+get the offers that another sheet's own formulas lead to, run **Infer** there.
+
+Results don't update by themselves when you change a cell or an annotation on
+another sheet. Run **Check** or **Infer** again on the sheet that uses it.
+
+Not followed:
+
+- references to other workbooks, and `IMPORTRANGE`
+- references through several sheets at once, such as `Sheet1:Sheet3!A1`
+- spill references on another sheet, such as `Data!E1#`
+- `INDIRECT` text that names another sheet, and `INDIRECT` in a formula on
+  another sheet
+- table references, such as `Table1[Weight]`, to a table on another sheet or in
+  a formula on another sheet
 
 ## Synthesizing units for CONVERT
 
