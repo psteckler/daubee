@@ -112,6 +112,12 @@ h3[hidden] {
 /* Fixed-size footer, sibling to #scroll-area rather than part of it, so
    it's always visible regardless of how far the pane above is scrolled --
    plain text now that it has its own dedicated area, no box chrome. */
+#trial-note:not(:empty) {
+  margin-top: 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
 #status-area {
   flex: 0 0 auto;
   position: relative;

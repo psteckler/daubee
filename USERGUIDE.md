@@ -1128,7 +1128,8 @@ replaces the old one, which keeps its place in the list and whether it is
 switched on.
 
 The built-in **Trigonometric** group holds the angle units `degree`
-(`deg`, `degrees`) and `radian` (`rad`, `radians`). Excel's trig functions
+(`deg`, `degrees`), `radian` (`rad`, `radians`) and `gradian` (`gradians`,
+`gon`, `gons`; `9/10 degree`). Excel's trig functions
 work in radians, so leave it on if you use `SIN`, `COS` and friends with
 units (including [Wrap dimensionless
 arguments](#wrap-dimensionless-arguments)); switching it off just
