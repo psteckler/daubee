@@ -174,3 +174,43 @@ button {
 .settings-close:hover {
   background: #1a5c38;
 }
+
+/* The License section: the key box takes the width left by Activate, and its
+   buttons are smaller than Close. */
+#license p {
+  font-size: 13px;
+}
+
+.settings-license-row {
+  cursor: default;
+}
+
+#license-key {
+  flex: 1;
+  min-width: 0;
+  padding: 4px 6px;
+  font-size: 13px;
+}
+
+.settings-license-row button {
+  padding: 5px 12px;
+  font-size: 12px;
+}
+
+/* As the Sheets dialog's secondary buttons. */
+.settings-secondary {
+  background: #f1f3f4;
+  color: #242424;
+  border: 1px solid #c7c7c7;
+}
+
+.settings-secondary:hover {
+  background: #e0e0e0;
+}
+
+.settings-license-row button:disabled,
+.settings-license-row button:disabled:hover {
+  background: #ccc;
+  color: #8a8a8a;
+  cursor: not-allowed;
+}
