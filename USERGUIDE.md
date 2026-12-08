@@ -1138,26 +1138,26 @@ rejected as unknown.
 
 ### Ready-made dictionaries
 
-Ready-made dictionaries are in this repository's `unit-dictionaries` folder.
-Add one with **Add from URL**, using its address:
+These dictionaries are ready-made. Add one with **Add from URL**, using its
+address:
 
 | Dictionary | Address |
 | --- | --- |
-| SI derived units | `https://psteckler.github.io/daubee/unit-dictionaries/SI-derived-units.yaml` |
-| British imperial units | `https://psteckler.github.io/daubee/unit-dictionaries/imperial-units.yaml` |
-| US customary units | `https://psteckler.github.io/daubee/unit-dictionaries/US-customary-units.yaml` |
-| Electrical units | `https://psteckler.github.io/daubee/unit-dictionaries/electrical-units.yaml` |
-| Chemistry units | `https://psteckler.github.io/daubee/unit-dictionaries/chemistry-units.yaml` |
-| Time and calendar units | `https://psteckler.github.io/daubee/unit-dictionaries/time-and-calendar-units.yaml` |
-| Particle physics units | `https://psteckler.github.io/daubee/unit-dictionaries/particle-physics-units.yaml` |
-| Astronomy units | `https://psteckler.github.io/daubee/unit-dictionaries/astronomy-units.yaml` |
-| Medicine units | `https://psteckler.github.io/daubee/unit-dictionaries/medicine-units.yaml` |
-| Radiation and photometry units | `https://psteckler.github.io/daubee/unit-dictionaries/radiation-and-photometry-units.yaml` |
-| Typography units | `https://psteckler.github.io/daubee/unit-dictionaries/typography-units.yaml` |
-| Data rates and communications units | `https://psteckler.github.io/daubee/unit-dictionaries/data-rates-and-communications-units.yaml` |
-| Energy and fuel units | `https://psteckler.github.io/daubee/unit-dictionaries/energy-and-fuel-units.yaml` |
-| Counting and paper units | `https://psteckler.github.io/daubee/unit-dictionaries/counting-and-paper-units.yaml` |
-| Cryptocurrency units | `https://psteckler.github.io/daubee/unit-dictionaries/cryptocurrency-units.yaml` |
+| SI derived units | `https://daub.ee/unit-dictionaries/SI-derived-units.yaml` |
+| British imperial units | `https://daub.ee/unit-dictionaries/imperial-units.yaml` |
+| US customary units | `https://daub.ee/unit-dictionaries/US-customary-units.yaml` |
+| Electrical units | `https://daub.ee/unit-dictionaries/electrical-units.yaml` |
+| Chemistry units | `https://daub.ee/unit-dictionaries/chemistry-units.yaml` |
+| Time and calendar units | `https://daub.ee/unit-dictionaries/time-and-calendar-units.yaml` |
+| Particle physics units | `https://daub.ee/unit-dictionaries/particle-physics-units.yaml` |
+| Astronomy units | `https://daub.ee/unit-dictionaries/astronomy-units.yaml` |
+| Medicine units | `https://daub.ee/unit-dictionaries/medicine-units.yaml` |
+| Radiation and photometry units | `https://daub.ee/unit-dictionaries/radiation-and-photometry-units.yaml` |
+| Typography units | `https://daub.ee/unit-dictionaries/typography-units.yaml` |
+| Data rates and communications units | `https://daub.ee/unit-dictionaries/data-rates-and-communications-units.yaml` |
+| Energy and fuel units | `https://daub.ee/unit-dictionaries/energy-and-fuel-units.yaml` |
+| Counting and paper units | `https://daub.ee/unit-dictionaries/counting-and-paper-units.yaml` |
+| Cryptocurrency units | `https://daub.ee/unit-dictionaries/cryptocurrency-units.yaml` |
 
 These dictionaries include any built-in units they depend on, so each works on its own.
 

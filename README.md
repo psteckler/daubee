@@ -27,9 +27,9 @@ seconds.
 
 ## Installation
 
-On all platforms, you'll first need the Daubee **[manifest file](manifest.xml)**.
-To download it, open the link, then click the download icon (or right-click
-the **Raw** button and choose Save As).
+On all platforms, you'll first need the Daubee **[manifest file](https://daub.ee/app/manifest.xml)**.
+To download it, right-click the link and choose **Save Link As** (or **Save
+Target As**), keeping the name `manifest.xml`.
 
 - **Windows**
 
@@ -73,25 +73,24 @@ the **Raw** button and choose Save As).
 ## Unit dictionaries
 
 Daubee comes with built-in units from Excel's `CONVERT` list and built-in
-currency units. This repository's [`unit-dictionaries`](unit-dictionaries/)
-folder has more, as ready-made **unit dictionaries** you can add when you need them:
+currency units. There are more, as ready-made **unit dictionaries** you can add
+when you need them:
 
 |  | Dictionaries |  |
 | --- | --- | --- |
-| [astronomy-units](unit-dictionaries/astronomy-units.yaml) | [chemistry-units](unit-dictionaries/chemistry-units.yaml) | [counting-and-paper-units](unit-dictionaries/counting-and-paper-units.yaml) |
-| [cryptocurrency-units](unit-dictionaries/cryptocurrency-units.yaml) | [data-rates-and-communications-units](unit-dictionaries/data-rates-and-communications-units.yaml) | [electrical-units](unit-dictionaries/electrical-units.yaml) |
-| [energy-and-fuel-units](unit-dictionaries/energy-and-fuel-units.yaml) | [imperial-units](unit-dictionaries/imperial-units.yaml) | [medicine-units](unit-dictionaries/medicine-units.yaml) |
-| [particle-physics-units](unit-dictionaries/particle-physics-units.yaml) | [radiation-and-photometry-units](unit-dictionaries/radiation-and-photometry-units.yaml) | [SI-derived-units](unit-dictionaries/SI-derived-units.yaml) |
-| [time-and-calendar-units](unit-dictionaries/time-and-calendar-units.yaml) | [typography-units](unit-dictionaries/typography-units.yaml) | [US-customary-units](unit-dictionaries/US-customary-units.yaml) |
+| [astronomy-units](https://daub.ee/unit-dictionaries/astronomy-units.yaml) | [chemistry-units](https://daub.ee/unit-dictionaries/chemistry-units.yaml) | [counting-and-paper-units](https://daub.ee/unit-dictionaries/counting-and-paper-units.yaml) |
+| [cryptocurrency-units](https://daub.ee/unit-dictionaries/cryptocurrency-units.yaml) | [data-rates-and-communications-units](https://daub.ee/unit-dictionaries/data-rates-and-communications-units.yaml) | [electrical-units](https://daub.ee/unit-dictionaries/electrical-units.yaml) |
+| [energy-and-fuel-units](https://daub.ee/unit-dictionaries/energy-and-fuel-units.yaml) | [imperial-units](https://daub.ee/unit-dictionaries/imperial-units.yaml) | [medicine-units](https://daub.ee/unit-dictionaries/medicine-units.yaml) |
+| [particle-physics-units](https://daub.ee/unit-dictionaries/particle-physics-units.yaml) | [radiation-and-photometry-units](https://daub.ee/unit-dictionaries/radiation-and-photometry-units.yaml) | [SI-derived-units](https://daub.ee/unit-dictionaries/SI-derived-units.yaml) |
+| [time-and-calendar-units](https://daub.ee/unit-dictionaries/time-and-calendar-units.yaml) | [typography-units](https://daub.ee/unit-dictionaries/typography-units.yaml) | [US-customary-units](https://daub.ee/unit-dictionaries/US-customary-units.yaml) |
 
 **Load a dictionary from its URL.** In Excel, in the Daubee tab, click **Select dictionaries**,
 then **Add from URL**, paste the address of the dictionary, and press the button. The URL is
-`https://psteckler.github.io/daubee/unit-dictionaries/` followed by the file's
+`https://daub.ee/unit-dictionaries/` followed by the file's
 name.
 
-**Or download it and load it as a file.** Open the dictionary's link in the
-table above, then click the download icon (or right-click the **Raw** button
-and choose Save As). In the Unit dictionaries dialog, click
+**Or download it and load it as a file.** Right-click the dictionary's link in
+the table above and choose **Save Link As** (or **Save Target As**). In the Unit dictionaries dialog, click
 **Add from file...** and choose the saved file.
 
 ## Research background
@@ -102,4 +101,6 @@ for checking units of measure in spreadsheets, as described in this paper:
 
 ## About this repo
 
-This repo holds the built Daubee add-in and its documentation.
+This repo holds Daubee's documentation and screenshots, and its
+[issues](../../issues). The add-in itself is served from
+[daub.ee](https://daub.ee/).
